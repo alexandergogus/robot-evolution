@@ -1,0 +1,19 @@
+max_iterations: 20
+checkpoint_interval: 5
+random_seed: 42
+diff_based_evolution: true
+enforce_evolve_blocks: true
+max_code_length: 20000
+
+llm:
+  models:
+    - name: "openai/gpt-oss-120b"
+      weight: 1.0
+  api_base: "https://api.groq.com/openai/v1"
+  temperature: 0.6
+  max_tokens: 12000
+
+database:
+  num_islands: 3
+  migration_interval: 10
+  migration_rate: 0.1
