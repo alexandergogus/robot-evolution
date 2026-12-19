@@ -1,8 +1,7 @@
 max_iterations: 20
 checkpoint_interval: 5
 random_seed: 42
-diff_based_evolution: true
-enforce_evolve_blocks: true
+diff_based_evolution: false
 max_code_length: 20000
 
 llm:
@@ -11,7 +10,15 @@ llm:
       weight: 1.0
   api_base: "https://api.groq.com/openai/v1"
   temperature: 0.6
-  max_tokens: 12000
+  max_tokens: 2500
+  timeout: 120
+  retries: 1
+  retry_delay: 15
+
+prompt:
+  num_top_programs: 1
+  num_diverse_programs: 0
+  include_artifacts: false
 
 database:
   num_islands: 3
